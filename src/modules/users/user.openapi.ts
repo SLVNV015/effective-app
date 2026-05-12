@@ -7,25 +7,27 @@ import {
 } from "./user.schema";
 
 // Расширяем существующие схемы с OpenAPI метаданными
-export const registerRequestSchema = createUserSchema.openapi({
-  ref: "RegisterRequest",
-  description: "Данные для регистрации нового пользователя",
-});
+export const registerRequestSchema = createUserSchema.openapi(
+  "RegisterRequest",
+  {
+    description: "Данные для регистрации нового пользователя",
+  }
+);
 
-export const loginRequestSchema = loginSchema.openapi({
-  ref: "LoginRequest",
+export const loginRequestSchema = loginSchema.openapi("LoginRequest", {
   description: "Данные для входа в систему",
 });
 
-export const userIdParamSchema = userIdParam.openapi({
-  ref: "UserIdParam",
+export const userIdParamSchema = userIdParam.openapi("UserIdParam", {
   description: "Параметр ID пользователя",
 });
 
-export const paginateUsersParamsSchema = paginateUsersParams.openapi({
-  ref: "PaginateUsersParams",
-  description: "Параметры пагинации списка пользователей",
-});
+export const paginateUsersParamsSchema = paginateUsersParams.openapi(
+  "PaginateUsersParams",
+  {
+    description: "Параметры пагинации списка пользователей",
+  }
+);
 
 // Response схемы
 export const userResponseSchema = z
@@ -39,8 +41,7 @@ export const userResponseSchema = z
     createdAt: z.string(),
     updatedAt: z.string(),
   })
-  .openapi({
-    ref: "User",
+  .openapi("User", {
     description: "Данные пользователя",
   });
 
@@ -52,8 +53,7 @@ export const authResponseSchema = z
       userId: z.string(),
     }),
   })
-  .openapi({
-    ref: "AuthResponse",
+  .openapi("AuthResponse", {
     description: "Ответ с токеном доступа",
   });
 
@@ -62,8 +62,7 @@ export const userDataResponseSchema = z
     success: z.boolean(),
     data: userResponseSchema,
   })
-  .openapi({
-    ref: "UserDataResponse",
+  .openapi("UserDataResponse", {
     description: "Ответ с данными пользователя",
   });
 
@@ -78,8 +77,7 @@ export const usersListResponseSchema = z
       hasMore: z.boolean(),
     }),
   })
-  .openapi({
-    ref: "UsersListResponse",
+  .openapi("UsersListResponse", {
     description: "Ответ со списком пользователей",
   });
 
@@ -91,8 +89,7 @@ export const errorResponseSchema = z
       statusCode: z.number(),
     }),
   })
-  .openapi({
-    ref: "ErrorResponse",
+  .openapi("ErrorResponse", {
     description: "Ответ с ошибкой",
   });
 
@@ -103,7 +100,6 @@ export const blockUserResponseSchema = z
       message: z.string(),
     }),
   })
-  .openapi({
-    ref: "BlockUserResponse",
+  .openapi("BlockUserResponse", {
     description: "Ответ при блокировке пользователя",
   });

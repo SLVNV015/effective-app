@@ -42,6 +42,12 @@ export default [
     },
   },
   {
+    files: ["**/seed.ts", "**/__tests__/**/*.ts"],
+    rules: {
+      "no-console": "off",
+    },
+  },
+  {
     ignores: ["dist/**", "node_modules/**", "src/generated/**"],
   },
 ];

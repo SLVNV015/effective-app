@@ -16,6 +16,21 @@ import {
 
 const registry = new OpenAPIRegistry();
 
+// Регистрируем security schemes
+registry.registerComponent("securitySchemes", "bearerAuth", {
+  type: "http",
+  scheme: "bearer",
+  bearerFormat: "JWT",
+  description: "JWT токен в заголовке Authorization",
+});
+
+registry.registerComponent("securitySchemes", "cookieAuth", {
+  type: "apiKey",
+  in: "cookie",
+  name: "refreshToken",
+  description: "Refresh token в HttpOnly cookie",
+});
+
 // Регистрируем все схемы
 registry.register("RegisterRequest", registerRequestSchema);
 registry.register("LoginRequest", loginRequestSchema);
@@ -241,7 +256,7 @@ registry.registerPath({
   path: "/api/users/{id}/block",
   tags: ["Users"],
   summary: "Заблокировать пользователя",
-  description: "Доступно только администраторам",
+  description: "Доступно только администраторам либо самоого себя",
   security: [{ bearerAuth: [] }],
   request: {
     params: userIdParamSchema,
@@ -282,7 +297,6 @@ registry.registerPath({
   },
 });
 
-// Генерируем OpenAPI документ
 const generator = new OpenApiGeneratorV3(registry.definitions);
 
 export const swaggerDocument = generator.generateDocument({
@@ -298,22 +312,6 @@ export const swaggerDocument = generator.generateDocument({
       description: "Development server",
     },
   ],
-  components: {
-    securitySchemes: {
-      bearerAuth: {
-        type: "http",
-        scheme: "bearer",
-        bearerFormat: "JWT",
-        description: "JWT токен в заголовке Authorization",
-      },
-      cookieAuth: {
-        type: "apiKey",
-        in: "cookie",
-        name: "refreshToken",
-        description: "Refresh token в HttpOnly cookie",
-      },
-    },
-  },
   tags: [
     {
       name: "Auth",

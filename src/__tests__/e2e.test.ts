@@ -7,7 +7,7 @@ describe("E2E: User Flow", () => {
   let regularUserToken: string;
   let regularUserId: string;
   let adminToken: string;
-  let adminUserId: string;
+  let _adminUserId: string;
   let victimUserId: string;
 
   // Регистрируем email'ы для очистки после тестов
@@ -172,7 +172,7 @@ describe("E2E: User Flow", () => {
         .expect(201);
 
       expect(res.body.success).toBe(true);
-      adminUserId = res.body.data.id;
+      _adminUserId = res.body.data.id;
     });
 
     it("должен залогиниться как админ", async () => {
